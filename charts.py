@@ -1,0 +1,20 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+data = pd.read_excel('sample_-_superstore.xls',engine="xlrd")
+df=pd.DataFrame(data)
+print("DataFrame Information:")
+print(df)
+avg_Discount=np.mean(df['Discount'])
+print("Average Discount:",avg_Discount)
+plt.figure(figsize=(10,6))
+plt.bar(df['Category'],df['Sales'])
+plt.title('Sales by Category')
+plt.xlabel('Category')
+plt.ylabel('Sales')
+plt.show()
+plt.bar(df['Region'],df['Sales'])
+plt.title('Sales by Region')
+plt.xlabel('Region')
+plt.ylabel('Sales')
+plt.show()
